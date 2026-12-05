@@ -1,6 +1,7 @@
 import { test, expect } from '../../fixtures/sauceDemo.fixture';
 import { ProductsPage } from '../../pages/ProductsPage';
 import { CartPage } from '../../pages/CartPage';
+import { expectInventoryToBeVisible } from '../../utils/inventoryAssertions';
 
 
 test.describe('SauceDemo Application Tests @web', () => {
@@ -12,26 +13,10 @@ test.describe('SauceDemo Application Tests @web', () => {
     const cartPage = new CartPage(loggedInPage);
 
   
-        await test.step('verify products heading is displayed',async()=>
-    {
-      await expect(productsPage.productsHeading).toBeVisible();
-    })
-    await test.step('verify products names list is displayed',async()=>
-    {
-      await expect(productsPage.productsNamesList).toHaveCount(6);
-      for(const products of await productsPage.productsNamesList.all())
-      {
-        await expect(products).toBeVisible();
-      }
-    })
-    await test.step('verify products price list is displayed',async()=>
-    {
-      await expect(productsPage.productsPriceList).toHaveCount(6);
-      for(const prices of await productsPage.productsPriceList.all())
-      {
-        await expect(prices).toBeVisible();
-      }
-    })
+    await test.step('verify inventory is visible', async () => {
+      await expectInventoryToBeVisible(productsPage);
+    });
+
     await test.step('click on add to cart on the first product',async()=>
     {
       await productsPage.clickFirstAddToCartButton();
@@ -62,5 +47,41 @@ test.describe('SauceDemo Application Tests @web', () => {
       await cartPage.clickCheckoutButton();
     })      
   });
+  test('TC13 cart is empty after removing the last item', async ({ loggedInPage }) => {
+  // Add the test steps here.
+
+  const productsPage = new ProductsPage(loggedInPage);
+    const cartPage = new CartPage(loggedInPage);
+
+  
+    await test.step('verify inventory is visible', async () => {
+      await expectInventoryToBeVisible(productsPage);
+    });
+
+    await test.step('click on add to cart on the first product',async()=>
+    {
+      await productsPage.clickFirstAddToCartButton();
+    })
+
+    await test.step('cart with one item is displayed',async()=>
+    {
+      await expect(productsPage.cartBadge).toHaveText('1');
+    })
+
+    await test.step('click on cart icon',async()=>
+    {
+      await productsPage.clickCartLink();
+    })
+    await test.step('remove one product from cart',async()=>
+    {
+      await cartPage.clickRemoveButton(1);
+    })  
+     await test.step('cart should be empty',async()=>
+    {
+      await expect(cartPage.allRemoveButtons).toHaveCount(0);
+await expect(productsPage.cartBadge).toHaveCount(0);
+    })
+   
+});
  
 });
