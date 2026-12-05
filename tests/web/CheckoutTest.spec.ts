@@ -3,6 +3,7 @@ import { ProductsPage } from '../../pages/ProductsPage';
 import { CartPage } from '../../pages/CartPage';
 import { CheckoutPage } from '../../pages/CheckoutPage';
 import { CheckoutOverviewPage } from '../../pages/CheckoutOverviewPage';
+import { expectInventoryToBeVisible } from '../../utils/inventoryAssertions';
 
 
 test.describe('SauceDemo Application Tests @web', () => {
@@ -15,26 +16,10 @@ test.describe('SauceDemo Application Tests @web', () => {
     const checkoutPage = new CheckoutPage(loggedInPage);
 
    
-        await test.step('verify products heading is displayed',async()=>
-    {
-      await expect(productsPage.productsHeading).toBeVisible();
-    })
-    await test.step('verify products names list is displayed',async()=>
-    {
-      await expect(productsPage.productsNamesList).toHaveCount(6);
-      for(const products of await productsPage.productsNamesList.all())
-      {
-        await expect(products).toBeVisible();
-      }
-    })
-    await test.step('verify products price list is displayed',async()=>
-    {
-      await expect(productsPage.productsPriceList).toHaveCount(6);
-      for(const prices of await productsPage.productsPriceList.all())
-      {
-        await expect(prices).toBeVisible();
-      }
-    })
+    await test.step('verify inventory is visible', async () => {
+      await expectInventoryToBeVisible(productsPage);
+    });
+
     await test.step('click on add to cart on the first product',async()=>
     {
       await productsPage.clickFirstAddToCartButton();
@@ -79,26 +64,10 @@ test.describe('SauceDemo Application Tests @web', () => {
     const checkoutPage = new CheckoutPage(loggedInPage);
 
    
-        await test.step('verify products heading is displayed',async()=>
-    {
-      await expect(productsPage.productsHeading).toBeVisible();
-    })
-    await test.step('verify products names list is displayed',async()=>
-    {
-      await expect(productsPage.productsNamesList).toHaveCount(6);
-      for(const products of await productsPage.productsNamesList.all())
-      {
-        await expect(products).toBeVisible();
-      }
-    })
-    await test.step('verify products price list is displayed',async()=>
-    {
-      await expect(productsPage.productsPriceList).toHaveCount(6);
-      for(const prices of await productsPage.productsPriceList.all())
-      {
-        await expect(prices).toBeVisible();
-      }
-    })
+    await test.step('verify inventory is visible', async () => {
+      await expectInventoryToBeVisible(productsPage);
+    });
+
     await test.step('click on add to cart on the first product',async()=>
     {
       await productsPage.clickFirstAddToCartButton();
@@ -137,6 +106,127 @@ test.describe('SauceDemo Application Tests @web', () => {
       await checkoutPage.clickContinueButton();
     })     
   });
+    test('TC14 checkout without posstal code test', async ({ loggedInPage }) => {
+
+    const productsPage = new ProductsPage(loggedInPage);
+    const cartPage = new CartPage(loggedInPage);
+    const checkoutPage = new CheckoutPage(loggedInPage);
+
+   
+    await test.step('verify inventory is visible', async () => {
+      await expectInventoryToBeVisible(productsPage);
+    });
+
+    await test.step('click on add to cart on the first product',async()=>
+    {
+      await productsPage.clickFirstAddToCartButton();
+    })
+
+    await test.step('cart with one item is displayed',async()=>
+    {
+      await expect(productsPage.cartBadge).toHaveText('1');
+    })
+    await test.step('click on add to cart on the second product',async()=>
+    {
+      await productsPage.clickSecondAddToCartButton();
+    })
+    await test.step('cart with two item is displayed',async()=>
+    {
+      await expect(productsPage.cartBadge).toHaveText('2');
+    })
+    await test.step('click on cart icon',async()=>
+    {
+      await productsPage.clickCartLink();
+    })
+    await test.step('remove second product from cart',async()=>
+    {
+      await cartPage.clickRemoveButton(2);
+    })  
+    await test.step('click on checkout button on cart page',async()=>
+    {
+      await cartPage.clickCheckoutButton();
+    })   
+    
+    await test.step('enter details in mandatory fields',async()=>
+    {
+      await checkoutPage.enterFirstName('admin')
+      await checkoutPage.enterLastName('test')
+      await checkoutPage.clickContinueButton();
+       //expect( await checkoutPage.errorMessage.allInnerTexts()).toEqual('Error: Postal Code is required')
+   await expect(checkoutPage.errorMessage).toHaveText('Error: Postal Code is required');
+      })     
+  });
+    test('TC15 checkout price verification test', async ({ loggedInPage }) => {
+
+    const productsPage = new ProductsPage(loggedInPage);
+    const cartPage = new CartPage(loggedInPage);
+    const checkoutPage = new CheckoutPage(loggedInPage);
+    const checkoutoverviewPage= new CheckoutOverviewPage(loggedInPage)
+   
+    await test.step('verify inventory is visible', async () => {
+      await expectInventoryToBeVisible(productsPage);
+    });
+
+   
+      const expectedproductprice=await productsPage.productsPriceList.first().innerText();
+    
+    await test.step('click on add to cart on the first product',async()=>
+    {
+      await productsPage.clickFirstAddToCartButton();
+    })
+
+    await test.step('cart with one item is displayed',async()=>
+    {
+      await expect(productsPage.cartBadge).toHaveText('1');
+    })
+    await test.step('click on add to cart on the second product',async()=>
+    {
+      await productsPage.clickSecondAddToCartButton();
+    })
+    await test.step('cart with two item is displayed',async()=>
+    {
+      await expect(productsPage.cartBadge).toHaveText('2');
+    })
+    await test.step('click on cart icon',async()=>
+    {
+      await productsPage.clickCartLink();
+    })
+    await test.step('remove second product from cart',async()=>
+    {
+      await cartPage.clickRemoveButton(2);
+    })  
+    await test.step('click on checkout button on cart page',async()=>
+    {
+      await cartPage.clickCheckoutButton();
+    })   
+    
+    await test.step('enter details in mandatory fields',async()=>
+    {
+      await checkoutPage.enterFirstName('admin')
+      await checkoutPage.enterLastName('test')
+      await checkoutPage.enterPostalCode('411057')
+      await checkoutPage.clickContinueButton();
+    })     
+
+      
+    const subtotalText = await checkoutoverviewPage.subtotalLabel.innerText();
+const subtotal = subtotalText.replace('Item total:', '').trim();
+
+console.log(subtotal);
+const subtotalnumber = Math.round(Number(subtotal.replace('$', '').trim())*100); // "29.99"
+const taxlabelText = await checkoutoverviewPage.taxLabel.innerText();
+const taxnumber = Math.round(Number(taxlabelText.replace('Tax: $','').trim())*100);
+const totalText = await checkoutoverviewPage.totalLabel.innerText();
+const totalnumber = Math.round(Number(totalText.replace('Total: $','').trim())*100);
+const actualprice=subtotalnumber+taxnumber;
+
+    
+    await test.step('compare prices',async()=>
+    {
+      expect(expectedproductprice).toEqual(subtotal)
+      expect(actualprice).toEqual(totalnumber)
+    })
+  });
 
 test('TC10 verify order confirmation test', async ({ loggedInPage }) => {
 
@@ -146,26 +236,10 @@ test('TC10 verify order confirmation test', async ({ loggedInPage }) => {
     const checkoutoveriewPage = new CheckoutOverviewPage(loggedInPage);
 
  
-        await test.step('verify products heading is displayed',async()=>
-    {
-      await expect(productsPage.productsHeading).toBeVisible();
-    })
-    await test.step('verify products names list is displayed',async()=>
-    {
-      await expect(productsPage.productsNamesList).toHaveCount(6);
-      for(const products of await productsPage.productsNamesList.all())
-      {
-        await expect(products).toBeVisible();
-      }
-    })
-    await test.step('verify products price list is displayed',async()=>
-    {
-      await expect(productsPage.productsPriceList).toHaveCount(6);
-      for(const prices of await productsPage.productsPriceList.all())
-      {
-        await expect(prices).toBeVisible();
-      }
-    })
+    await test.step('verify inventory is visible', async () => {
+      await expectInventoryToBeVisible(productsPage);
+    });
+
     await test.step('click on add to cart on the first product',async()=>
     {
       await productsPage.clickFirstAddToCartButton();

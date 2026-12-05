@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../../pages/LoginPage';
-import { validCredentials, invalidCredentials, lockedoutCredentials } from '../../utils/loginData';
+import { validCredentials, invalidCredentials, lockedoutCredentials,wrongpasswordCredentials } from '../../utils/loginData';
 
 
 test.describe('SauceDemo Application Tests @web', () => {
@@ -69,6 +69,37 @@ await test.step('verify products heading is not displayed',async()=>
      await test.step('enter username', async () => {
       await loginPage.enterUsername(lockedoutCredentials.username);
        await loginPage.enterPassword(lockedoutCredentials.password);
+    });
+
+  
+
+    await test.step('click login button', async () => {
+      await loginPage.clickLoginButton();
+  });
+
+  await test.step('verify error message is displayed',async()=>
+  {
+    await expect(loginPage.errorMessage).toBeVisible();
+   
+  })
+    await test.step('verify url does not have inventory',async()=>
+    {
+     await expect(page).not.toHaveURL(/inventory/);
+    })
+        await test.step('verify products heading is not displayed',async()=>
+    {
+      await expect(loginPage.productHeading).not.toBeVisible();
+    })
+  
+
+  });
+  test('TC11 valid username and invalid password test @web', async ({ page }) => {
+
+    const loginPage = new LoginPage(page);   
+
+     await test.step('enter username and password', async () => {
+      await loginPage.enterUsername(wrongpasswordCredentials.username);
+       await loginPage.enterPassword(wrongpasswordCredentials.password);
     });
 
   

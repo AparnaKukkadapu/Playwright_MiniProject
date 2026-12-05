@@ -8,6 +8,7 @@ export class ProductsPage {
    readonly addToCartButton : Locator;
    readonly cartLink: Locator;
    readonly cartBadge: Locator;
+   readonly sortButton: Locator;
    
   
 
@@ -19,6 +20,7 @@ export class ProductsPage {
     this.addToCartButton = this.page.getByRole('button', { name: 'Add to cart' });
     this.cartLink=this.page.locator('a.shopping_cart_link')
     this.cartBadge = this.page.locator('.shopping_cart_badge');
+    this.sortButton= this.page.locator('.product_sort_container')
   }
 
   
@@ -30,6 +32,10 @@ export class ProductsPage {
   }
    async clickCartLink(): Promise<void> {
     await this.cartLink.click();
+   } 
+    async clickSortButton(): Promise<void> {
+    //await this.sortButton.click();
+    await this.sortButton.selectOption('Price (low to high)')
    } 
 
 }

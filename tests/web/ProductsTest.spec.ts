@@ -1,53 +1,24 @@
 import { test, expect } from '../../fixtures/sauceDemo.fixture';
 import { ProductsPage } from '../../pages/ProductsPage';
+import { expectInventoryToBeVisible } from '../../utils/inventoryAssertions';
 
 
 
 test('TC04 products validation test @web', async ({ loggedInPage }) => {
   const productsPage = new ProductsPage(loggedInPage);
 
-  await test.step('verify products heading is displayed', async () => {
-    await expect(productsPage.productsHeading).toBeVisible();
-  });
-
-  await test.step('verify product names are displayed', async () => {
-    await expect(productsPage.productsNamesList).toHaveCount(6);
-    for (const name of await productsPage.productsNamesList.all()) {
-      await expect(name).toBeVisible();
-    }
-  });
-
-  await test.step('verify product prices are displayed', async () => {
-    await expect(productsPage.productsPriceList).toHaveCount(6);
-    for (const price of await productsPage.productsPriceList.all()) {
-      await expect(price).toBeVisible();
-    }
+  await test.step('verify inventory is visible', async () => {
+    await expectInventoryToBeVisible(productsPage);
   });
 });
 
 test('TC05 add one product to cart validation test @web', async ({ loggedInPage }) => {
   const productsPage = new ProductsPage(loggedInPage);
 
-  await test.step('verify products heading is displayed',async()=>
-  {
-    await expect(productsPage.productsHeading).toBeVisible();
-  })
-  await test.step('verify products names list is displayed',async()=>
-  {
-    await expect(productsPage.productsNamesList).toHaveCount(6);
-    for(const products of await productsPage.productsNamesList.all())
-    {
-      await expect(products).toBeVisible();
-    }
-  })
-  await test.step('verify products price list is displayed',async()=>
-  {
-    await expect(productsPage.productsPriceList).toHaveCount(6);
-    for(const prices of await productsPage.productsPriceList.all())
-    {
-      await expect(prices).toBeVisible();
-    }
-  })
+  await test.step('verify inventory is visible', async () => {
+    await expectInventoryToBeVisible(productsPage);
+  });
+
   await test.step('click on add to cart on the first product',async()=>
   {
     await productsPage.clickFirstAddToCartButton();
@@ -61,26 +32,10 @@ test('TC05 add one product to cart validation test @web', async ({ loggedInPage 
   test('TC06 add multiple product to cart validation test @web', async ({ loggedInPage }) => {
   const productsPage = new ProductsPage(loggedInPage);
 
-  await test.step('verify products heading is displayed',async()=>
-  {
-    await expect(productsPage.productsHeading).toBeVisible();
-  })
-  await test.step('verify products names list is displayed',async()=>
-  {
-    await expect(productsPage.productsNamesList).toHaveCount(6);
-    for(const products of await productsPage.productsNamesList.all())
-    {
-      await expect(products).toBeVisible();
-    }
-  })
-  await test.step('verify products price list is displayed',async()=>
-  {
-    await expect(productsPage.productsPriceList).toHaveCount(6);
-    for(const prices of await productsPage.productsPriceList.all())
-    {
-      await expect(prices).toBeVisible();
-    }
-  })
+  await test.step('verify inventory is visible', async () => {
+    await expectInventoryToBeVisible(productsPage);
+  });
+
   await test.step('click on add to cart on the first product',async()=>
   {
     await productsPage.clickFirstAddToCartButton();
@@ -100,4 +55,19 @@ test('TC05 add one product to cart validation test @web', async ({ loggedInPage 
     await expect(productsPage.cartBadge).toHaveText('2');
   })
   
+});
+test('TC12 sort products by price low to high @web', async ({ loggedInPage }) => {
+  const productsPage = new ProductsPage(loggedInPage);
+
+  await test.step('click on sort button for price low to high',async({})=>
+  {
+   await productsPage.clickSortButton();
+   const afterSortPrice = await productsPage.productsPriceList.allInnerTexts();
+   const prices = afterSortPrice.map(text => Number(text.replace('$', '')));
+
+for (let i = 1; i < prices.length; i++) {
+  expect(prices[i]).toBeGreaterThanOrEqual(prices[i - 1]);
+}
+
+  })
 });
