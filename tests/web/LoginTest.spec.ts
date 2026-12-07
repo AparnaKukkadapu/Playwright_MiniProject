@@ -10,7 +10,7 @@ test.describe('SauceDemo Application Tests @web', () => {
    await loginPage.goto();
   });
 
-  test('TC01 valid login test', async ({ page }) => {
+  test('TC01 valid login test', { tag: ['@regression', '@smoke'] }, async ({ page }) => {
 
     const loginPage = new LoginPage(page);
 
@@ -32,7 +32,7 @@ await loginPage.enterPassword(validCredentials.password);
 
   });
 
-        test('TC02 invalid login test', async ({ page }) => {
+        test('TC02 invalid login test', { tag: ['@regression'] }, async ({ page }) => {
 
     const loginPage = new LoginPage(page);
 
@@ -60,7 +60,7 @@ await test.step('verify products heading is not displayed',async()=>
     });
 
     
-  test('TC03 locked out user login test', async ({ page }) => {
+  test('TC03 locked out user login test', { tag: ['@regression'] }, async ({ page }) => {
 
     const loginPage = new LoginPage(page);
 
@@ -93,7 +93,7 @@ await test.step('verify products heading is not displayed',async()=>
   
 
   });
-  test('TC11 valid username and invalid password test @web', async ({ page }) => {
+  test('TC11 valid username and invalid password test @web', { tag: ['@regression'] }, async ({ page }) => {
 
     const loginPage = new LoginPage(page);   
 

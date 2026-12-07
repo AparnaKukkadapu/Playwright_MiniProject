@@ -4,7 +4,7 @@ import { expectInventoryToBeVisible } from '../../utils/inventoryAssertions';
 
 
 
-test('TC04 products validation test @web', async ({ loggedInPage }) => {
+test('TC04 products validation test @web', { tag: ['@regression'] }, async ({ loggedInPage }) => {
   const productsPage = new ProductsPage(loggedInPage);
 
   await test.step('verify inventory is visible', async () => {
@@ -12,7 +12,7 @@ test('TC04 products validation test @web', async ({ loggedInPage }) => {
   });
 });
 
-test('TC05 add one product to cart validation test @web', async ({ loggedInPage }) => {
+test('TC05 add one product to cart validation test @web', { tag: ['@regression', '@smoke'] }, async ({ loggedInPage }) => {
   const productsPage = new ProductsPage(loggedInPage);
 
   await test.step('verify inventory is visible', async () => {
@@ -29,7 +29,7 @@ test('TC05 add one product to cart validation test @web', async ({ loggedInPage 
     await expect(productsPage.cartLink).toBeVisible();
   })
 });
-  test('TC06 add multiple product to cart validation test @web', async ({ loggedInPage }) => {
+  test('TC06 add multiple product to cart validation test @web', { tag: ['@regression'] }, async ({ loggedInPage }) => {
   const productsPage = new ProductsPage(loggedInPage);
 
   await test.step('verify inventory is visible', async () => {
@@ -56,7 +56,7 @@ test('TC05 add one product to cart validation test @web', async ({ loggedInPage 
   })
   
 });
-test('TC12 sort products by price low to high @web', async ({ loggedInPage }) => {
+test('TC12 sort products by price low to high @web', { tag: ['@regression'] }, async ({ loggedInPage }) => {
   const productsPage = new ProductsPage(loggedInPage);
 
   await test.step('click on sort button for price low to high',async({})=>

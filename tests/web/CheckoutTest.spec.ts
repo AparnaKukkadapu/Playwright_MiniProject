@@ -9,7 +9,7 @@ import { expectInventoryToBeVisible } from '../../utils/inventoryAssertions';
 test.describe('SauceDemo Application Tests @web', () => {
 
 
-  test('TC08 checkout without mandatory fields test', async ({ loggedInPage }) => {
+  test('TC08 checkout without mandatory fields test', { tag: ['@regression', '@sanity'] }, async ({ loggedInPage }) => {
 
     const productsPage = new ProductsPage(loggedInPage);
     const cartPage = new CartPage(loggedInPage);
@@ -57,7 +57,7 @@ test.describe('SauceDemo Application Tests @web', () => {
       await expect(checkoutPage.errorMessage).toBeVisible();
     })      
   });
-   test('TC09 checkout with mandatory fields test', async ({ loggedInPage }) => {
+   test('TC09 checkout with mandatory fields test', { tag: ['@regression', '@sanity'] }, async ({ loggedInPage }) => {
 
     const productsPage = new ProductsPage(loggedInPage);
     const cartPage = new CartPage(loggedInPage);
@@ -106,7 +106,7 @@ test.describe('SauceDemo Application Tests @web', () => {
       await checkoutPage.clickContinueButton();
     })     
   });
-    test('TC14 checkout without posstal code test', async ({ loggedInPage }) => {
+    test('TC14 checkout without posstal code test', { tag: ['@regression', '@sanity'] }, async ({ loggedInPage }) => {
 
     const productsPage = new ProductsPage(loggedInPage);
     const cartPage = new CartPage(loggedInPage);
@@ -156,7 +156,7 @@ test.describe('SauceDemo Application Tests @web', () => {
    await expect(checkoutPage.errorMessage).toHaveText('Error: Postal Code is required');
       })     
   });
-    test('TC15 checkout price verification test', async ({ loggedInPage }) => {
+    test('TC15 checkout price verification test', { tag: ['@regression', '@sanity'] }, async ({ loggedInPage }) => {
 
     const productsPage = new ProductsPage(loggedInPage);
     const cartPage = new CartPage(loggedInPage);
@@ -228,7 +228,7 @@ const actualprice=subtotalnumber+taxnumber;
     })
   });
 
-test('TC10 verify order confirmation test', async ({ loggedInPage }) => {
+test('TC10 verify order confirmation test', { tag: ['@regression', '@smoke'] }, async ({ loggedInPage }) => {
 
     const productsPage = new ProductsPage(loggedInPage);
     const cartPage = new CartPage(loggedInPage);
