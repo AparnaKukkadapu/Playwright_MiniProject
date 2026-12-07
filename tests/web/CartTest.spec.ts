@@ -7,7 +7,7 @@ import { expectInventoryToBeVisible } from '../../utils/inventoryAssertions';
 test.describe('SauceDemo Application Tests @web', () => {
 
 
-  test('TC07 remove single product from cart validation test', async ({ loggedInPage }) => {
+  test('TC07 remove single product from cart validation test', { tag: ['@regression'] }, async ({ loggedInPage }) => {
 
     const productsPage = new ProductsPage(loggedInPage);
     const cartPage = new CartPage(loggedInPage);
@@ -47,7 +47,7 @@ test.describe('SauceDemo Application Tests @web', () => {
       await cartPage.clickCheckoutButton();
     })      
   });
-  test('TC13 cart is empty after removing the last item', async ({ loggedInPage }) => {
+  test('TC13 cart is empty after removing the last item', { tag: ['@regression'] }, async ({ loggedInPage }) => {
   // Add the test steps here.
 
   const productsPage = new ProductsPage(loggedInPage);

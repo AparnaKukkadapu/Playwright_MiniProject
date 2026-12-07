@@ -7,6 +7,17 @@ if (existsSync(envFile)) {
   process.loadEnvFile(envFile);
 }
 
+const appEnv = process.env.APP_ENV;
+if (appEnv && !['dev', 'test', 'preprod'].includes(appEnv)) {
+  throw new Error('APP_ENV must be dev, test, or preprod.');
+}
+
+const urlVariable = appEnv ? `WEB_APP_URL_${appEnv.toUpperCase()}` : 'WEB_APP_URL';
+const configuredUrl = process.env[urlVariable]?.trim();
+if (appEnv && !configuredUrl) {
+  throw new Error(`Set ${urlVariable} before running tests with APP_ENV=${appEnv}.`);
+}
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -24,7 +35,8 @@ export default defineConfig({
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-    baseURL: process.env.WEB_APP_URL || 'https://www.saucedemo.com',
+    baseURL: configuredUrl || 'https://www.saucedemo.com',
+    headless: false,
     trace: 'on-first-retry',
   },
   /* Configure projects for major browsers */
